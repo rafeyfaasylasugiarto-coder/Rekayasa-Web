@@ -1,41 +1,29 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Profil Mahasiswa</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <nav class="navbar bg-primary py-3">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a href="/" class="navbar-brand text-white fw-bold">UNPAM - Prodi SI</a>
-            <div>
-                <a href="/" class="text-white text-decoration-none me-3">Home</a>
-                <a href="/profile" class="text-white text-decoration-none me-3">Profile</a>
-                <a href="#" class="text-white text-decoration-none">About</a>
-            </div>
-        </div>
-    </nav>
+@extends('layouts.app')
 
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-5">
-                <div class="card">
-                    <div class="card-body text-center p-4">
-                        <h5 class="mb-4">Profile Mahasiswa</h5>
-                        <p class="mb-2"><strong>Nama:</strong> Rafeyfa Asyla Sugiarto</p>
-                        <p class="mb-2"><strong>NIM:</strong> IsiNIMKamu</p>
-                        <p class="mb-2"><strong>Jurusan:</strong> Sistem Informasi</p>
-                        <p><strong>Kampus:</strong> Universitas Pamulang</p>
-                        <a href="/" class="btn btn-primary mt-3">Kembali</a>
+@section('title', 'Profile - UNPAM')
+
+@section('content')
+<div class="container flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white text-center py-4">
+                    <div class="d-flex justify-content-center mb-3">
+                        <img src="https://ui-avatars.com/api/?name={{ urlencode($mahasiswa['nama']) }}&size=120&background=random&color=fff" 
+                            alt="Foto Profile" 
+                            style="width: 120px; height: 120px; object-fit: cover;" 
+                            class="rounded-circle img-thumbnail shadow-sm">
                     </div>
+                    <h5 class="card-title mb-0">Profile Mahasiswa</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p><strong>Nama: </strong> {{ $mahasiswa['nama'] }}</p>
+                    <p><strong>NIM: </strong> {{ $mahasiswa['nim'] }}</p>
+                    <p><strong>Jurusan: </strong> {{ $mahasiswa['prodi'] }}</p>
+                    <p><strong>Kampus: </strong> {{ $mahasiswa['kampus'] }}</p>
                 </div>
             </div>
         </div>
     </div>
-
-    <footer class="text-center py-3 mt-5">
-        <p>© 2026 Universitas Pamulang</p>
-    </footer>
-</body>
-</html>
+</div>
+@endsection
