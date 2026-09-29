@@ -1,0 +1,10 @@
+/* Import framework CSS */
+@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Custom theme variables */
+:root {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 
+               'Apple Color Emoji', 'Segoe UI Emoji', 
+               'Segoe UI Symbol', 'Noto Color Emoji';
+}
