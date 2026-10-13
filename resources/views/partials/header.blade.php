@@ -13,6 +13,9 @@
                     <a href="{{ url('/profile') }}" class="nav-link active">Profile</a>
                 </li>
                 <li class="nav-item">
+                    <a href="{{ url('/project') }}" class="nav-link active">Project</a>
+                </li>
+                <li class="nav-item">
                     <a href="{{ url('/about') }}" class="nav-link active">About</a>
                 </li>
             </ul>

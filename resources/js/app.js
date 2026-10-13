@@ -1,2 +1,1 @@
-import 
-'boostrap';
+import 'bootstrap';
