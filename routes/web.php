@@ -5,6 +5,7 @@ use App\Http\Controllers\ProjectController;
 use App\Models\Project;
 use Illuminate\Support\Facades\Route;
 
+
 // Halaman Utama (Home)
 Route::get('/', function () {
     return view('page.home');
@@ -23,3 +24,11 @@ Route::get('/about', function () {
 
 // Halaman Mahasiswa (via Controller)
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+
+
+
+
+
+Route::get('/', function () {
+    return view('admin.dashboard');
+});
