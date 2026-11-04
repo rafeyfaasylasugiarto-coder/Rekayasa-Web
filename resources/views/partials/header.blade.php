@@ -1,22 +1,38 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
-    <div class="container">
-        <a href="{{ url('/') }}" class="navbar-brand fw-bold">UNPAM - Prodi SI</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+        <!-- Brand / Logo -->
+        <a class="navbar-brand fw-bold text-white d-flex align-items-center text-decoration-none" href="{{ url('/') }}">
+            <i class="bi bi-mortarboard-fill me-2 fs-4"></i>
+            <span>UNPAM - Prodi SI</span>
+        </a>
+
+        <!-- Menu Navigasi -->
+        <div class="d-flex align-items-center">
+            <ul class="navbar-nav d-flex flex-row gap-3 mb-0 ps-0">
                 <li class="nav-item">
-                    <a href="{{ url('/') }}" class="nav-link active">Home</a>
+                    <a class="nav-link text-white {{ request()->is('/') ? 'fw-bold border-bottom border-2 border-white' : '' }}" href="{{ url('/') }}">
+                        Beranda
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/profile') }}" class="nav-link active">Profile</a>
+                    <a class="nav-link text-white {{ request()->is('profile*') ? 'fw-bold border-bottom border-2 border-white' : '' }}" href="{{ url('/profile') }}">
+                        Profile
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/project') }}" class="nav-link active">Project</a>
+                    <a class="nav-link text-white {{ request()->is('project*') ? 'fw-bold border-bottom border-2 border-white' : '' }}" href="{{ url('/project') }}">
+                        Project
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/about') }}" class="nav-link active">About</a>
+                    <a class="nav-link text-white {{ request()->is('about*') ? 'fw-bold border-bottom border-2 border-white' : '' }}" href="{{ url('/about') }}">
+                        About
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white {{ request()->is('admin*') ? 'fw-bold border-bottom border-2 border-white' : '' }}" href="{{ url('/admin') }}">
+                        Admin
+                    </a>
                 </li>
             </ul>
         </div>

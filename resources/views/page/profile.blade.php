@@ -1,33 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'Profile - UNPAM')
-
 @section('content')
-<!-- Memanggil Header / Navbar secara eksplisit di halaman Profile -->
-@include('partials.header')
-
-<div class="container flex-grow-1 my-4">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow-sm">
-                <div class="card-header bg-white text-center py-4">
-                    <div class="d-flex justify-content-center mb-3">
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode($mahasiswa['nama']) }}&size=120&background=random&color=fff" 
-                            alt="Foto Profile" 
-                            style="width: 120px; height: 120px; object-fit: cover;" 
-                            class="rounded-circle img-thumbnail shadow-sm">
-                    </div>
-                    <h5 class="card-title mb-0">Profile Mahasiswa</h5>
-                </div>
-                <div class="card-body text-center">
-                    <p><strong>Nama: </strong> {{ $mahasiswa['nama'] }}</p>
-                    <p><strong>NIM: </strong> {{ $mahasiswa['nim'] }}</p>
-                    <p><strong>Jurusan: </strong> {{ $mahasiswa['jurusan'] }}</p>
-                    <p><strong>Kampus: </strong> {{ $mahasiswa['kampus'] }}</p>
-                    <p><strong>Email: </strong> {{ $mahasiswa['email'] }}</p>
-                    <p><strong>Status: </strong> {{ $mahasiswa['status'] }}</p>
-                </div>
-            </div>
+<div class="container py-5 d-flex justify-content-center">
+    <div class="card shadow-sm border-0 p-4" style="width: 100%; max-width: 600px;">
+        <div class="text-center mb-4">
+            <!-- Diubah dari profile.jpeg menjadi formal.jpeg -->
+            <img src="{{ asset('images/formal.jpeg') }}" class="rounded-circle shadow-sm border" width="120" height="120" alt="Foto Profil" style="object-fit: cover;">
+            <h4 class="fw-bold mt-3">Profile Mahasiswa</h4>
+        </div>
+        <hr class="text-muted">
+        <div class="px-3">
+            <div class="row mb-3"><div class="col-4 fw-bold text-secondary">Nama</div><div class="col-8">: {{ $mahasiswa['nama'] }}</div></div>
+            <div class="row mb-3"><div class="col-4 fw-bold text-secondary">NIM</div><div class="col-8">: {{ $mahasiswa['nim'] }}</div></div>
+            <div class="row mb-3"><div class="col-4 fw-bold text-secondary">Jurusan</div><div class="col-8">: {{ $mahasiswa['jurusan'] }}</div></div>
+            <div class="row mb-3"><div class="col-4 fw-bold text-secondary">Email</div><div class="col-8">: {{ $mahasiswa['email'] }}</div></div>
         </div>
     </div>
 </div>

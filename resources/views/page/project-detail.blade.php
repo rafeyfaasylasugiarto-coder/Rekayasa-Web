@@ -1,34 +1,25 @@
 @extends('layouts.app')
 
-@section('title', 'Project Detail - ' . $project->title)
-
 @section('content')
-<div class="container flex-grow-1">
-    <div class="row mb-4">
-        <div class="col-12">
-            <a href="{{ route('project.index') }}" class="btn btn-danger">Kembali</a>
-        </div>
+<div class="container py-4 flex-grow-1">
+    <div class="mb-3">
+        <a href="{{ route('projects') }}" class="btn btn-danger btn-sm px-3">Kembali</a>
     </div>
-
-    <div class="row g-4">
-        <div class="col-md-5">
-            <img src="{{ asset('images/'.$project->image) }}" alt="" style="min-height: 300px; object-fit: cover;"
-     class="img-fluid h-100 w-100">
-        </div>
-        <div class="col-md-7">
-            <div class="card-body">
-                <div class="mb-2">
-                    <span
-                        class="badge {{ $project->status == 'Selesai' ? 'bg-success' : 'bg-warning' }}">
-                        {{ $project->status }}</span>
-                </div>
-                <div class="mb-2">
-                    <h5 class="card-title fw-bold">{{ $project->title }}</h5>
-                </div>
-                <p class="text-muted card-text">{{ $project->description }}</p>
-                <div class="mb-2">
-                    <small class="text-muted">Tech : {{ $project->teknologi }}</small>
-                </div>
+    <div class="card shadow-sm border-0 p-4">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-5 text-center">
+                @php
+                    // Mendeteksi apakah key pakai 'images' atau 'image'
+                    $img = $project['images'] ?? $project['image'] ?? 'default.jpg';
+                    // Memastikan folder 'images/' terpanggil dengan benar
+                    $imgSrc = Str::startsWith($img, 'images/') ? $img : 'images/' . $img;
+                @endphp
+                <img src="{{ asset($imgSrc) }}" class="img-fluid rounded shadow-sm" alt="{{ $project['title'] ?? 'Project' }}" style="max-height: 300px; object-fit: cover;">
+            </div>
+            <div class="col-md-7">
+                <h3 class="fw-bold text-dark mb-3">{{ $project['title'] ?? '' }}</h3>
+                <p class="text-muted">{{ $project['full_description'] ?? $project['description'] ?? 'Tidak ada deskripsi.' }}</p>
+                <p class="mt-3"><strong>Tech:</strong> {{ $project['teknologi'] ?? $project['tech'] ?? '-' }}</p>
             </div>
         </div>
     </div>

@@ -5,23 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'UNPAM - Prodi SI')</title>
 
-    <!-- Bootstrap 5 CSS CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
+    <!-- Panggil CSS dan JS via Vite -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <!-- PEMANGGILAN HEADER / NAVBAR -->
+    <style>
+        /* Memastikan tinggi dokumen mengambil 100% tinggi layar */
+        html, body {
+            height: 100%;
+        }
+    </style>
+</head>
+<!-- Tambahkan class flexbox: d-flex flex-column min-vh-100 -->
+<body class="bg-light d-flex flex-column min-vh-100">
+
     @include('partials.header')
 
-    <!-- KONTEN UTAMA DARI PROFILE / PAGE LAIN -->
+    <!-- Tambahkan flex-grow-1 agar main mendorong footer ke bawah -->
     <main class="py-4 flex-grow-1">
         @yield('content')
     </main>
 
-    <!-- FOOTER -->
     @include('partials.footer')
 
-    <!-- Bootstrap 5 JS Bundle CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
