@@ -2,15 +2,20 @@
 
 @section('content')
 <div class="container-fluid px-3">
-    <!-- Header Title & Tombol Tambah -->
+    <!-- Header Title & Tombol Aksi (Tambah & Cetak PDF) -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h3 class="fw-bold text-dark mb-1">Data Projects</h3>
             <p class="text-muted small mb-0">Kelola daftar project portfolio web kamu di sini.</p>
         </div>
-        <a href="{{ route('projects.create') }}" class="btn btn-primary fw-semibold px-3 shadow-sm">
-            + Tambah Project
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('admin.pdf') }}" target="_blank" class="btn btn-danger fw-semibold px-3 shadow-sm">
+                <i class="fas fa-file-pdf me-1"></i> Cetak PDF
+            </a>
+            <a href="{{ route('projects.create') }}" class="btn btn-primary fw-semibold px-3 shadow-sm">
+                + Tambah Project
+            </a>
+        </div>
     </div>
 
     <!-- Alert Success -->

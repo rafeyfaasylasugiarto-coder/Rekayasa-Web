@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Project;
+use Barryvdh\DomPDF\Facade\Pdf; // Pastikan package PDF sudah di-import (contoh menggunakan barryvdh/laravel-dompdf)
 
 class AdminProjectController extends Controller
 {
@@ -73,7 +74,8 @@ class AdminProjectController extends Controller
         $imagePath = $project->image;
 
         if ($request->hasFile('image')) {
-            // if ($project->image) {
+            // Uncomment jika ingin menghapus gambar lama saat diganti
+            // if ($project->image && file_exists(public_path('images/' . $project->image))) {
             //     unlink(public_path('images/' . $project->image));
             // }
 
@@ -96,12 +98,26 @@ class AdminProjectController extends Controller
     {
         $project = Project::findOrFail($id);
 
-        // if ($project->image) {
+        // Uncomment jika ingin menghapus file gambar saat project dihapus
+        // if ($project->image && file_exists(public_path('images/' . $project->image))) {
         //     unlink(public_path('images/' . $project->image));
         // }
 
         $project->delete();
 
         return redirect()->route('projects.index')->with('success', 'Project deleted successfully.');
+    }
+
+    /**
+     * Menampilkan atau mengunduh data project dalam bentuk PDF.
+     */
+    public function cetakPdf()
+    {
+        $projects = Project::latest()->get(); // Mengambil data project terbaru
+        
+        $pdf = Pdf::loadView('admin.projects.pdf', compact('projects'));
+        
+        // Gunakan ->stream() untuk preview di browser atau ->download() untuk langsung unduh
+        return $pdf->stream('projects.pdf');
     }
 }
